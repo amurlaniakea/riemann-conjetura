@@ -14,7 +14,7 @@ Demo: <https://amurlaniakea.github.io/riemann-conjetura/>
 Repositorio docente sobre la Conjetura de Riemann: **HTML5 + CSS3 + JavaScript plano, cero dependencias**.
 Todo se calcula en el navegador, sin CDN, sin rastreadores y sin build.
 
-### Siete experimentos
+### Nueve experimentos
 
 1. **Mapa de ζ** — coloración de dominio en la banda crítica y en el plano completo (ceros triviales y polo).
 2. **Z(t) de Hardy** — los ceros se buscan por cambio de signo y bisección *en vivo*; se compara con la tabla de referencia.
@@ -23,6 +23,8 @@ Todo se calcula en el navegador, sin CDN, sin rastreadores y sin build.
 5. **Espaciados y GUE** — histograma normalizado frente a la conjetura de Wigner.
 6. **Equivalentes elementales** — criterios de Robin y de Lagarias comprobables para cualquier n.
 7. **Termómetro Λ** — calculadora del criterio de Polymath 15 para la constante de de Bruijn–Newman.
+8. **Criterio de Mertens** — M(x), la banda sqrt(x) y la conjetura refutada en 1985.
+9. **Producto de Euler** — los primos construyen zeta(s), con convergencia en vivo.
 
 ### Estado de la cuestión (7-dic-2026)
 
@@ -55,7 +57,7 @@ error < 1e-12 en |t| ≤ 240. Los tests fijan esos límites.
 
 ## English
 
-Teaching repository about the Riemann Hypothesis. **Plain HTML/CSS/JS, zero dependencies**, seven interactive
+Teaching repository about the Riemann Hypothesis. **Plain HTML/CSS/JS, zero dependencies**, nine interactive
 experiments: domain colouring of ζ, Hardy's Z(t) with live zero finding, π(x) vs li(x) with Schoenfeld's band,
 the explicit formula built wave by wave, GUE spacings, Robin/Lagarias equivalents and the de Bruijn–Newman Λ
 criterion. Trilingual UI (ES/EN/FR), dark theme by default with a light mode. Run `python3 -m http.server 8000`
@@ -63,7 +65,7 @@ or open `index.html`. Tests: `node --test tests/*.test.js` (Node 22+). See `docs
 
 ## Français
 
-Dépôt pédagogique sur l'hypothèse de Riemann. **HTML/CSS/JS purs, zéro dépendance**, sept expériences
+Dépôt pédagogique sur l'hypothèse de Riemann. **HTML/CSS/JS purs, zéro dépendance**, neuf expériences
 interactives : coloration de domaine de ζ, fonction Z de Hardy avec recherche de zéros en direct, π(x) face à
 li(x) avec la borne de Schoenfeld, la formule explicite onde par onde, espacements GUE, équivalents de
 Robin/Lagarias et le critère Λ de de Bruijn–Newman. Interface trilingue, thème sombre par défaut et thème clair.

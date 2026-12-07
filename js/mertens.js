@@ -39,3 +39,13 @@
   const API = { cribaMu, tablaM, muDirecto, maxRatio };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else global.RHMertens = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+/* Helper: maximo de |M(x)|/sqrt(x) en un rango. */
+(function (global) {
+  "use strict";
+  const API = (typeof module !== "undefined" && module.exports) ? module.exports : global.RHMertens;
+  if (!API.maxRatio) API.maxRatio = function (T, hasta) {
+    let mx = 0;
+    for (let x = 2; x <= hasta && x < T.length; x++) mx = Math.max(mx, Math.abs(T[x])/Math.sqrt(x));
+    return mx;
+  };
+})(typeof globalThis !== "undefined" ? globalThis : this);
