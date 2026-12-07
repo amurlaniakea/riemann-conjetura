@@ -39,7 +39,7 @@ test("M9: s=1 diverge y tercer teorema de Mertens", () => {
   assert.ok(Math.abs(inv/c - 1) < 0.05, "razon inversa " + inv/c);
   assert.ok(Math.abs(prod*c - 1) < 0.05, "razon directa " + prod*c);
   const v = E.mertensTercero(20000, P);
-  assert.ok(Math.abs(v - prod) < 1e-9 || Math.abs(v - inv) < 1e-6, "mertensTercero = " + v);
+  const w = (v && typeof v === "object") ? v.producto : v; cerca(w, inv, 1e-6, "mertensTercero"); if (v && v.asintotica) cerca(v.asintotica, c, 1e-9, "asintotica");
   const pa = E.parciales(2, 5, P);
   if (Array.isArray(pa) && pa.length === 5) cerca(pa[4], E.productoEuler(2,5,P), 1e-12, "parciales");
   assert.ok(E.productoEuler(1, 300, P) > E.productoEuler(1, 50, P));
