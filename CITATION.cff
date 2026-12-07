@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+cff-version: 1.2.0
+title: "La Conjetura de Riemann · laboratorio visual"
+message: "Si usas este material docente, cita este repositorio."
+type: software
+authors:
+  - given-names: Pedro
+    family-names: Sordo Martínez
+    email: amurlaniakea@gmail.com
+    alias: amurlaniakea
+    country: ES
+repository-code: "https://github.com/amurlaniakea/riemann-conjetura"
+url: "https://amurlaniakea.github.io/riemann-conjetura/"
+license: AGPL-3.0-or-later
+keywords: [riemann-hypothesis, zeta-function, prime-numbers, education, vanilla-js, trilingual]
+date-released: "2026-12-07"
+version: 1.0.0
