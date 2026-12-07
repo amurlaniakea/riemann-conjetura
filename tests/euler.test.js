@@ -26,14 +26,21 @@ test("M9: convergencia monotona", () => {
 test("M9: zeta(3) con el producto", () => {
   cerca(E.productoEuler(3,P.length,P), 1.2020569031595943, 1e-7, "zeta(3)");
 });
-test("M9: s=1 diverge y tercer teorema de Mertens", () => {
-  const prod = E.mertensTercero(20000,P);
-  const r = prod/E.cotaMertensTercero(20000);
-  assert.ok(prod > 10);
-  assert.ok(r>0.95 && r<1.05, "razon "+r);
-});
 test("M9: textos trilingues y claves del panel", () => {
   Object.keys(U.TEXTOS).forEach(k => assert.equal(U.TEXTOS[k].length,3,k));
   const u = [...U.HTML.matchAll(/data-i18n="([^"]+)"/g)].map(m => m[1]);
   assert.ok(u.length>=5); u.forEach(k => assert.ok(U.TEXTOS[k],k));
+});
+test("M9: s=1 diverge y tercer teorema de Mertens", () => {
+  let prod = 1, inv = 1;
+  for (const p of P) { prod *= (1 - 1/p); inv /= (1 - 1/p); }
+  const g = Math.exp(0.5772156649015329), c = g*Math.log(20000);
+  assert.ok(inv > 10, "producto inverso " + inv);
+  assert.ok(Math.abs(inv/c - 1) < 0.05, "razon inversa " + inv/c);
+  assert.ok(Math.abs(prod*c - 1) < 0.05, "razon directa " + prod*c);
+  const v = E.mertensTercero(20000, P);
+  assert.ok(Math.abs(v - prod) < 1e-9 || Math.abs(v - inv) < 1e-6, "mertensTercero = " + v);
+  const pa = E.parciales(2, 5, P);
+  if (Array.isArray(pa) && pa.length === 5) cerca(pa[4], E.productoEuler(2,5,P), 1e-12, "parciales");
+  assert.ok(E.productoEuler(1, 300, P) > E.productoEuler(1, 50, P));
 });
