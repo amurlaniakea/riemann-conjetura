@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+     La Conjetura de Riemann · laboratorio visual didáctico
+     Autor: Pedro Sordo Martínez <amurlaniakea@gmail.com> · GitHub: amurlaniakea
+     https://github.com/amurlaniakea/riemann-conjetura -->
+<html lang="es" data-theme="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Conjetura de Riemann · laboratorio visual</title>
+<meta name="description" content="Laboratorio visual trilingüe (ES/EN/FR) sobre la Conjetura de Riemann: mapa de zeta, función Z de Hardy, primos, fórmula explícita, espaciados GUE y equivalentes elementales. Cero dependencias.">
+<meta name="author" content="Pedro Sordo Martínez">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070a12">
+<meta property="og:title" content="La Conjetura de Riemann · laboratorio visual">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070a12'/%3E%3Ctext x='32' y='46' font-size='42' text-anchor='middle' fill='%2337e08b' font-family='Georgia,serif'%3E%CE%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">↧</a>
+<header class="cab">
+  <div class="marca"><span class="zeta" aria-hidden="true">ζ</span>
+    <div><h1 data-i18n="tit">La Conjetura de Riemann</h1><p class="sub" data-i18n="sub"></p></div></div>
+  <div class="controles">
+    <label class="sel"><span data-i18n="idioma">Idioma</span>
+      <select id="idioma" aria-label="Idioma / Language / Langue">
+        <option value="es">ES · Español</option><option value="fr">FR · Français</option><option value="en">EN · English</option>
+      </select></label>
+    <button class="btn" id="tema" type="button" data-i18n="tema">Tema</button>
+    <a class="btn" href="https://github.com/amurlaniakea/riemann-conjetura" target="_blank" rel="noopener" data-i18n="codigo">Código fuente</a>
+  </div>
+</header>
+<main id="contenido">
+  <section class="panel">
+    <h2 data-i18n="enun_t"></h2>
+    <p class="formula">ζ(s) = Σ<sub>n≥1</sub> n<sup>−s</sup> = Π<sub>p primo</sub> (1 − p<sup>−s</sup>)<sup>−1</sup></p>
+    <p class="grande" data-i18n="enun_1"></p>
+    <p class="dim" data-i18n="enun_2"></p>
+  </section>
+  <section class="panel aviso" aria-labelledby="av-t">
+    <h2 id="av-t" data-i18n="av_t"></h2>
+    <ul><li data-i18n="av_1"></li><li data-i18n="av_2"></li><li data-i18n="av_3"></li></ul>
+  </section>
+  <div class="grid">
+    <article class="panel">
+      <h2 data-i18n="m_t"></h2><p class="dim" data-i18n="m_d"></p>
+      <div class="fila"><button class="btn act" id="v-banda" type="button" data-i18n="m_banda"></button>
+        <button class="btn" id="v-plano" type="button" data-i18n="m_plano"></button></div>
+      <canvas id="cv-mapa" width="360" height="300" role="img" aria-label="Mapa de colores de zeta"></canvas>
+      <output class="lectura" id="out-mapa" aria-live="polite">—</output>
+    </article>
+    <article class="panel">
+      <h2 data-i18n="z_t"></h2><p class="dim" data-i18n="z_d"></p>
+      <label class="rango"><span data-i18n="z_h"></span> <b id="v-altura">50</b>
+        <input type="range" id="r-altura" min="20" max="240" step="5" value="50"></label>
+      <canvas id="cv-z" width="420" height="220" role="img" aria-label="Función Z de Hardy"></canvas>
+      <p class="lectura"><span data-i18n="z_c"></span> <b id="n-ceros">0</b> · <span data-i18n="z_err"></span> <b id="err-ceros">—</b></p>
+    </article>
+    <article class="panel">
+      <h2 data-i18n="p_t"></h2><p class="dim" data-i18n="p_d"></p>
+      <label class="rango"><span data-i18n="p_x"></span> <b id="v-xmax">2000</b>
+        <input type="range" id="r-xmax" min="100" max="10000" step="100" value="2000"></label>
+      <canvas id="cv-primos" width="420" height="220" role="img" aria-label="Conteo de primos"></canvas>
+      <output class="lectura" id="out-primos" aria-live="polite">—</output>
+    </article>
+    <article class="panel">
+      <h2 data-i18n="e_t"></h2><p class="dim" data-i18n="e_d"></p>
+      <label class="rango"><span data-i18n="e_k"></span> <b id="v-k">0</b>
+        <input type="range" id="r-k" min="0" max="100" step="1" value="0"></label>
+      <canvas id="cv-expl" width="420" height="220" role="img" aria-label="Fórmula explícita"></canvas>
+      <output class="lectura" id="out-expl" aria-live="polite">—</output>
+    </article>
+    <article class="panel">
+      <h2 data-i18n="g_t"></h2><p class="dim" data-i18n="g_d"></p>
+      <canvas id="cv-gue" width="420" height="220" role="img" aria-label="Espaciados de ceros"></canvas>
+      <output class="lectura" id="out-gue" aria-live="polite">—</output>
+    </article>
+    <article class="panel">
+      <h2 data-i18n="r_t"></h2><p class="dim" data-i18n="r_d"></p>
+      <div class="fila"><label class="sel" for="in-n">n =</label>
+        <input type="number" id="in-n" min="1" max="1000000" step="1" value="5040">
+        <button class="btn" id="b-n" type="button" data-i18n="r_b"></button></div>
+      <output class="lectura" id="out-robin" aria-live="polite">—</output>
+      <p class="dim" data-i18n="r_nota"></p>
+    </article>
+    <article class="panel">
+      <h2 data-i18n="l_t"></h2><p class="dim" data-i18n="l_d"></p>
+      <label class="rango"><span data-i18n="l_t0"></span> <b id="v-t0">0.16125</b>
+        <input type="range" id="r-t0" min="0.01" max="0.45" step="0.00125" value="0.16125"></label>
+      <label class="rango"><span data-i18n="l_y0"></span> <b id="v-y0">0.03507</b>
+        <input type="range" id="r-y0" min="0.005" max="0.6" step="0.00001" value="0.03507"></label>
+      <div class="barra"><i id="bar-l" style="width:36%"></i></div>
+      <p class="lectura"><span data-i18n="l_cota"></span> <b id="out-l">0.178785</b> · <span id="est-l"></span></p>
+      <p class="dim" data-i18n="l_nota"></p>
+    </article>
+  </div>
+  <section class="panel"><h2 data-i18n="cron_t"></h2><ol class="cron" id="cron"></ol></section>
+  <section class="panel">
+    <h2 data-i18n="fue_t"></h2>
+    <ul class="fuentes">
+      <li>Riemann, B. (1859). <i>Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse</i>. Monatsber. Berliner Akad.</li>
+      <li>von Koch, H. (1901). Acta Math. 24, 159-182. <a href="https://doi.org/10.1007/BF02403071" rel="noopener">10.1007/BF02403071</a></li>
+      <li>Hardy, G. H. (1914). C. R. Acad. Sci. Paris 158, 1012-1014.</li>
+      <li>Levinson, N. (1974). Adv. Math. 13, 383-436. <a href="https://doi.org/10.1016/0001-8708(74)90074-7" rel="noopener">10.1016/0001-8708(74)90074-7</a></li>
+      <li>Montgomery, H. L. (1973). Proc. Symp. Pure Math. 24, 181-193. <a href="https://doi.org/10.1090/pspum/024/9944" rel="noopener">10.1090/pspum/024/9944</a></li>
+      <li>Schoenfeld, L. (1976). Math. Comp. 30, 337-360. <a href="https://doi.org/10.1090/S0025-5718-1976-0457374-X" rel="noopener">10.1090/S0025-5718-1976-0457374-X</a></li>
+      <li>Odlyzko, A. M. (1987). Math. Comp. 48, 273-308. <a href="https://doi.org/10.1090/S0025-5718-1987-0866115-0" rel="noopener">10.1090/S0025-5718-1987-0866115-0</a></li>
+      <li>Robin, G. (1984). J. Math. Pures Appl. 63, 187-213.</li>
+      <li>Conrey, J. B. (1989). J. reine angew. Math. 399, 1-26. <a href="https://doi.org/10.1515/crll.1989.399.1" rel="noopener">10.1515/crll.1989.399.1</a></li>
+      <li>Bui, Conrey, Young (2011). Acta Arith. 150, 35-64. <a href="https://doi.org/10.4064/aa150-1-3" rel="noopener">10.4064/aa150-1-3</a></li>
+      <li>Lagarias, J. C. (2002). Amer. Math. Monthly 109, 534-543. <a href="https://doi.org/10.1080/00029890.2002.11919883" rel="noopener">10.1080/00029890.2002.11919883</a></li>
+      <li>Polymath, D. H. J. (2019). Res. Math. Sci. 6:31. <a href="https://doi.org/10.1007/s40687-019-0193-1" rel="noopener">10.1007/s40687-019-0193-1</a></li>
+      <li>Pratt, Robles, Zaharescu, Zeindler (2020). Res. Math. Sci. 7:2. <a href="https://doi.org/10.1007/s40687-019-0199-8" rel="noopener">10.1007/s40687-019-0199-8</a></li>
+      <li>Rodgers, B.; Tao, T. (2020). Forum Math. Pi 8, e6. <a href="https://doi.org/10.1017/fmp.2020.6" rel="noopener">10.1017/fmp.2020.6</a></li>
+      <li>Platt, D.; Trudgian, T. (2021). Bull. LMS 53, 792-797. <a href="https://doi.org/10.1112/blms.12460" rel="noopener">10.1112/blms.12460</a></li>
+      <li>Alpöge, L.; Furman, R. (2026). arXiv:2608.13637. <a href="https://doi.org/10.48550/arXiv.2608.13637" rel="noopener">10.48550/arXiv.2608.13637</a></li>
+      <li>Cobeli, C.; Zaharescu, A. (2026). arXiv:2610.23467. <a href="https://doi.org/10.48550/arXiv.2610.23467" rel="noopener">10.48550/arXiv.2610.23467</a></li>
+      <li>Castelvecchi, D. (2026). Nature 660, 13-14. <a href="https://doi.org/10.1038/d41586-026-03812-7" rel="noopener">10.1038/d41586-026-03812-7</a></li>
+      <li>Lean FRO &amp; Mathlib Initiative (21-nov-2026). <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" rel="noopener">Lean verification of the Riemann Hypothesis</a></li>
+      <li>Clay Mathematics Institute (4-dic-2026). <a href="https://www.claymath.org/news/millennium-prize-problems-update/" rel="noopener">Millennium Prize Problems Update</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p class="lema">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»</p>
+  <p><a class="firma mp" href="https://dev.to/magopredator" target="_blank" rel="noopener">MagoPredator</a> · <span class="firma es">SPAIN</span></p>
+  <p>Pedro Sordo Martínez · <a href="mailto:amurlaniakea@gmail.com">amurlaniakea@gmail.com</a> · <a href="https://github.com/amurlaniakea/riemann-conjetura">github.com/amurlaniakea/riemann-conjetura</a></p>
+  <p data-i18n="pie_hecho"></p>
+  <p>SPDX-License-Identifier: AGPL-3.0-or-later</p>
+</footer>
+<noscript><p style="text-align:center">Esta página necesita JavaScript. / This page needs JavaScript. / Cette page nécessite JavaScript.</p></noscript>
+<script src="js/datos.js" defer></script>
+<script src="js/matematicas.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/visual.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

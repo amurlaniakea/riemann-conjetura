@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+   Autor: Pedro Sordo Martínez <amurlaniakea@gmail.com> · GitHub: amurlaniakea
+   https://github.com/amurlaniakea/riemann-conjetura */
+:root{--bg:#070a12;--panel:#0e1424;--panel2:#131b2e;--txt:#e8eefc;--dim:#9fb0d0;--line:#22304d;
+--verde:#37e08b;--rojo:#ff5f6d;--oro:#ffc861;--vio:#a78bfa;--cian:#4dd6ff;--sombra:rgba(0,0,0,.35);color-scheme:dark}
+[data-theme="claro"]{--bg:#f3f6fc;--panel:#fff;--panel2:#eaf0fa;--txt:#0f1728;--dim:#48597a;--line:#d3ddee;
+--verde:#0f9d58;--rojo:#c62828;--oro:#a86200;--vio:#6d4aff;--cian:#0b7ea8;--sombra:rgba(20,40,80,.12);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 620px at 82% -12%,rgba(77,214,255,.10),transparent),var(--bg);
+color:var(--txt);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--cian)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.salto{position:absolute;left:-9999px}.salto:focus{left:12px;top:12px;z-index:20;background:var(--panel);padding:8px 12px;border-radius:8px}
+.cab{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.marca{display:flex;gap:12px;align-items:center}
+.zeta{font-size:34px;line-height:1;color:var(--verde);text-shadow:0 0 18px color-mix(in srgb,var(--verde) 55%,transparent)}
+h1{margin:0;font-size:19px}.sub{margin:0;font-size:12px;color:var(--dim)}
+.controles{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:7px 11px;
+font:inherit;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover,select:hover{border-color:var(--verde)}.btn.act{border-color:var(--verde);color:var(--verde)}
+.sel{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--dim)}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;
+padding:16px 18px;margin-bottom:18px;box-shadow:0 10px 30px var(--sombra)}
+h2{margin:0 0 8px;font-size:16px;color:var(--verde)}
+.dim{color:var(--dim);font-size:13px;margin:0 0 10px}.grande{font-size:19px;margin:6px 0}
+.formula{font-family:"Cambria Math",Georgia,serif;font-size:18px;color:var(--oro);margin:4px 0}
+.aviso{border-color:var(--oro)}.aviso h2{color:var(--oro)}
+.aviso ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--dim)}.aviso li{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:18px}.grid .panel{margin-bottom:0}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:var(--panel2);border:1px solid var(--line);touch-action:none}
+.fila{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.rango{display:block;font-size:13px;color:var(--dim);margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--verde)}
+input[type=number]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:120px;font:inherit}
+.lectura{display:block;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--cian);margin-top:8px;min-height:18px;word-break:break-word}
+b{color:var(--txt)}
+.barra{height:12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--oro),var(--rojo));transition:width .18s ease}
+.cron{list-style:none;margin:0;padding:0;font-size:13.5px}
+.cron li{display:flex;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}.cron li:last-child{border-bottom:0}
+.cron span{color:var(--oro);font-family:ui-monospace,Consolas,monospace;min-width:78px}
+.fuentes{margin:0;padding-left:18px;font-size:13px;color:var(--dim)}.fuentes li{margin-bottom:5px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:22px 20px;text-align:center;color:var(--dim);font-size:13px}
+.lema{font-style:italic;color:var(--txt);margin:0 0 6px}.firma{font-weight:700;text-decoration:none}
+.mp{color:var(--verde)}.es{color:var(--rojo)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media (max-width:520px){.cab{padding:10px 14px}main{padding:14px}.grid{grid-template-columns:1fr}.zeta{font-size:28px}h1{font-size:17px}}
